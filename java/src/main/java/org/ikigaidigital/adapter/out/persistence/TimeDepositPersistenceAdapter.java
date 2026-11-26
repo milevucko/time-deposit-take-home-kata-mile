@@ -4,7 +4,7 @@ import org.ikigaidigital.TimeDeposit;
 import org.ikigaidigital.application.TimeDepositRepository;
 import org.ikigaidigital.domain.TimeDepositWithWithdrawals;
 import org.ikigaidigital.domain.Withdrawal;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -12,7 +12,7 @@ import java.math.RoundingMode;
 import java.util.List;
 import java.util.function.Consumer;
 
-@Component
+@Repository
 class TimeDepositPersistenceAdapter implements TimeDepositRepository {
 
     private final TimeDepositJpaRepository jpaRepository;
