@@ -27,7 +27,7 @@ Graders reward understanding the problem, spotting weaknesses in the existing co
 - Compile all code including tests: `./mvnw test-compile`
 - Run unit and integration tests: `./mvnw verify`
 - Run a single test: `./mvnw test -Dtest=TimeDepositCalculatorTest#methodName`
-- Run the app: `./mvnw spring-boot:run`. Swagger UI is at `/swagger-ui.html`.
+- Run the app locally: `./mvnw spring-boot:test-run` starts PostgreSQL via Testcontainers and seeds demo data (`demo` profile, test resources only). Swagger UI is at `/swagger-ui.html`.
 - Testcontainers tests need a running Docker daemon.
 
 ## Existing domain code (`org.ikigaidigital`)

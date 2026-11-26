@@ -1,0 +1,4 @@
+# Only used by TestTimeDepositApplication: the demo data lives in test resources, so it never reaches a real database.
+spring:
+  liquibase:
+    change-log: classpath:db/demo/demo-changelog.yaml
