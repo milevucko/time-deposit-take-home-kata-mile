@@ -5,6 +5,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.stat.Statistics;
 import org.ikigaidigital.TestcontainersConfiguration;
 import org.ikigaidigital.TimeDeposit;
+import org.ikigaidigital.TimeDepositTables;
 import org.ikigaidigital.domain.TimeDepositWithWithdrawals;
 import org.ikigaidigital.domain.Withdrawal;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,35 +29,34 @@ class TimeDepositPersistenceAdapterIT {
     private TimeDepositPersistenceAdapter adapter;
 
     @Autowired
-    private JdbcClient jdbc;
-
-    @Autowired
     private EntityManagerFactory entityManagerFactory;
 
+    private TimeDepositTables tables;
+
     @BeforeEach
-    void emptyTables() {
-        jdbc.sql("DELETE FROM withdrawals").update();
-        jdbc.sql("DELETE FROM timeDeposits").update();
+    void emptyTables(@Autowired JdbcClient jdbc) {
+        tables = new TimeDepositTables(jdbc);
+        tables.clear();
     }
 
     @Test
     void updateAllStoresTheChangedBalances() {
-        insertDeposit(1, "basic", "1234.57", 31);
-        insertDeposit(2, "student", "100.00", 40);
+        tables.insertDeposit(1, "basic", "1234.57", 31);
+        tables.insertDeposit(2, "student", "100.00", 40);
 
         // 1234.57 + 1.03 is 1235.6000000000001 as a double; it must be stored as 1235.60
         adapter.updateAll(deposits -> deposits.forEach(deposit -> deposit.setBalance(deposit.getBalance() + 1.03)));
 
-        assertThat(jdbc.sql("SELECT balance FROM timeDeposits ORDER BY id").query(BigDecimal.class).list())
+        assertThat(tables.balancesOrderedById())
                 .containsExactly(new BigDecimal("1235.60"), new BigDecimal("101.03"));
     }
 
     @Test
     void findAllWithWithdrawalsReturnsEachDepositWithItsOwnWithdrawalsOldestFirst() {
-        insertDeposit(1, "basic", "1000.00", 31);
-        insertDeposit(2, "premium", "2000.00", 60);
-        insertWithdrawal(10, 1, "50.00", "2026-02-01");
-        insertWithdrawal(11, 1, "25.50", "2026-01-15");
+        tables.insertDeposit(1, "basic", "1000.00", 31);
+        tables.insertDeposit(2, "premium", "2000.00", 60);
+        tables.insertWithdrawal(10, 1, "50.00", "2026-02-01");
+        tables.insertWithdrawal(11, 1, "25.50", "2026-01-15");
 
         List<TimeDepositWithWithdrawals> result = adapter.findAllWithWithdrawals();
 
@@ -72,8 +72,8 @@ class TimeDepositPersistenceAdapterIT {
     @Test
     void findAllWithWithdrawalsUsesOneQueryRegardlessOfTheNumberOfDeposits() {
         for (int id = 1; id <= 5; id++) {
-            insertDeposit(id, "basic", "100.00", 31);
-            insertWithdrawal(100 + id, id, "1.00", "2026-01-01");
+            tables.insertDeposit(id, "basic", "100.00", 31);
+            tables.insertWithdrawal(100 + id, id, "1.00", "2026-01-01");
         }
         Statistics statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
         statistics.clear();
@@ -88,17 +88,5 @@ class TimeDepositPersistenceAdapterIT {
         assertThat(deposit.getPlanType()).isEqualTo(planType);
         assertThat(deposit.getBalance()).isEqualTo(balance);
         assertThat(deposit.getDays()).isEqualTo(days);
-    }
-
-    private void insertDeposit(int id, String planType, String balance, int days) {
-        jdbc.sql("INSERT INTO timeDeposits (id, planType, days, balance) VALUES (?, ?, ?, ?)")
-                .params(id, planType, days, new BigDecimal(balance))
-                .update();
-    }
-
-    private void insertWithdrawal(int id, int timeDepositId, String amount, String date) {
-        jdbc.sql("INSERT INTO withdrawals (id, timeDepositId, amount, date) VALUES (?, ?, ?, ?)")
-                .params(id, timeDepositId, new BigDecimal(amount), LocalDate.parse(date))
-                .update();
     }
 }
