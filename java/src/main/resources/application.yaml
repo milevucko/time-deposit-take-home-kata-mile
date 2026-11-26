@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: time-deposit
+  # The datasource is configured per environment (SPRING_DATASOURCE_URL, ...).
+  # Locally, `./mvnw spring-boot:test-run` starts PostgreSQL with Testcontainers.
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Liquibase owns the schema; Hibernate only checks the mapping against it.
+      ddl-auto: validate
+      naming:
+        # Keep the README's column names (planType, timeDepositId) instead of converting to snake_case.
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_updates: true
