@@ -1,0 +1,32 @@
+# Build output
+target/
+
+# Maven Wrapper: only-script mode downloads Maven to ~/.m2, so nothing local to keep except the scripts
+.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse / VS Code
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+
+# Spring Boot / runtime
+HELP.md
+*.log
+logs/
+
+# Local secrets and overrides
+.env
+application-local.*
+
+# OS
+.DS_Store
+Thumbs.db
