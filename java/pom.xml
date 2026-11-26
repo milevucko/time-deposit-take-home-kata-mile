@@ -140,6 +140,12 @@
                         </goals>
                     </execution>
                 </executions>
+                <configuration>
+                    <!-- Generated from the OpenAPI contract; untested getters would only dilute the report -->
+                    <excludes>
+                        <exclude>org/ikigaidigital/adapter/in/web/api/**</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>
