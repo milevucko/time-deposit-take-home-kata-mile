@@ -9,7 +9,7 @@ target/
 *.iml
 *.ipr
 *.iws
-out/
+/out/
 
 # Eclipse / VS Code
 .classpath
