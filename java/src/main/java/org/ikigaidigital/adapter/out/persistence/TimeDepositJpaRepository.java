@@ -8,6 +8,6 @@ import java.util.List;
 interface TimeDepositJpaRepository extends JpaRepository<TimeDepositEntity, Integer> {
 
     /** Deposits and their withdrawals in a single query, avoiding one withdrawal query per deposit (N+1). */
-    @Query("select distinct d from TimeDepositEntity d left join fetch d.withdrawals order by d.id")
+    @Query("select d from TimeDepositEntity d left join fetch d.withdrawals order by d.id")
     List<TimeDepositEntity> findAllWithWithdrawals();
 }
