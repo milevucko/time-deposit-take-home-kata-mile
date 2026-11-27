@@ -118,10 +118,19 @@ config                   wires the framework-free use cases into Spring
   tests first, small atomic commits, and running `./mvnw verify` before declaring anything done.
 - **Session continuity:** Claude Code's file-based memory records where work stopped and decisions already agreed,
   so a new session picks up the plan instead of re-deciding it.
-- **Workflow:** the agent proposes each step and explains why. I review every line, decide on design questions, and
-  approve each commit.
-- **AI-assisted parts:** Claude Code drafted the characterization tests, the strategy refactoring, the persistence
-  and web adapters, the integration tests and this README, to move quickly through boilerplate-heavy Spring and
-  Liquibase setup. I set the architectural constraints up front in `CLAUDE.md` (core free of Spring, no Lombok,
-  exactly two endpoints). Where the agent proposed alternatives, it listed the pros and cons and I chose, for
-  example hand-written mapping instead of MapStruct, and POST instead of PUT for the balance update.
+- **Workflow:** I drive the design and the agent does the typing. I set the direction, review every line it writes,
+  push back where the code falls short, and approve each commit. The agent proposes steps and explains the
+  trade-offs, but the decisions are mine.
+- **My decisions:**
+  - The architectural constraints, set up front in `CLAUDE.md`: a core free of Spring, one strategy per plan, no
+    Lombok, exactly two endpoints, characterization tests before any refactoring.
+  - Design choices I made and can defend: hand-written mapping instead of MapStruct (two small mappings don't justify
+    an annotation processor), and POST instead of PUT for the balance update (each call adds interest again, so it
+    isn't idempotent).
+  - Improvements that came from my own review of the generated code: extracting the repeated flat-rate formula into
+    `FlatRateInterestStrategy`, renaming the port method to `updateAllBalances` because only balances are persisted,
+    moving the port into `application.port.out` so the architecture shows in the package tree, and naming fields
+    after their type for readability.
+- **AI-assisted parts:** Claude Code wrote the first drafts of the characterization tests, the strategy classes, the
+  persistence and web adapters, the integration tests and this README, to move quickly through boilerplate-heavy
+  Spring and Liquibase setup. Every draft went through my review before it was committed.
