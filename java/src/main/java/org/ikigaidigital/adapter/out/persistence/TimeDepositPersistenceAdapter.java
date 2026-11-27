@@ -24,7 +24,7 @@ class TimeDepositPersistenceAdapter implements TimeDepositRepository {
      */
     @Override
     @Transactional
-    public void updateAll(Consumer<List<TimeDeposit>> balanceUpdate) {
+    public void updateAllBalances(Consumer<List<TimeDeposit>> balanceUpdate) {
         List<TimeDepositEntity> entities = jpaRepository.findAll();
         List<TimeDeposit> deposits = entities.stream().map(TimeDepositEntityMapper::toDomain).toList();
 

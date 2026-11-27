@@ -45,7 +45,8 @@ class TimeDepositPersistenceAdapterIT {
         tables.insertDeposit(2, "student", "100.00", 40);
 
         // 1234.57 + 1.03 is 1235.6000000000001 as a double; it must be stored as 1235.60
-        adapter.updateAll(deposits -> deposits.forEach(deposit -> deposit.setBalance(deposit.getBalance() + 1.03)));
+        adapter.updateAllBalances(
+                deposits -> deposits.forEach(deposit -> deposit.setBalance(deposit.getBalance() + 1.03)));
 
         assertThat(tables.balancesOrderedById())
                 .containsExactly(new BigDecimal("1235.60"), new BigDecimal("101.03"));

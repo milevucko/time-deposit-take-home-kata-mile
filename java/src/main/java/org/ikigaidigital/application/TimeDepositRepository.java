@@ -14,7 +14,7 @@ public interface TimeDepositRepository {
      * all in one transaction. The transaction lives in the adapter so the application layer stays
      * free of Spring; the adapter is also the place to add chunking if the table grows too large.
      */
-    void updateAll(Consumer<List<TimeDeposit>> balanceUpdate);
+    void updateAllBalances(Consumer<List<TimeDeposit>> balanceUpdate);
 
     List<TimeDepositWithWithdrawals> findAllWithWithdrawals();
 }

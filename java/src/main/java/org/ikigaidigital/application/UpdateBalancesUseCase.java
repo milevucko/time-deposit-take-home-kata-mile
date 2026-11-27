@@ -18,6 +18,6 @@ public class UpdateBalancesUseCase {
     }
 
     public void updateAllBalances() {
-        timeDepositRepository.updateAll(calculator::updateBalance);
+        timeDepositRepository.updateAllBalances(calculator::updateBalance);
     }
 }

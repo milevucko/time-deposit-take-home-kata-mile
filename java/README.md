@@ -86,8 +86,8 @@ config                   wires the framework-free use cases into Spring
 - `TimeDepositCalculator.updateBalance` keeps its signature and behaviour, which characterization tests pin. It now
   picks an `InterestStrategy` by plan type instead of running an if/else chain, so adding a plan means adding one
   class.
-- `domain` and `application` have no Spring, JPA or web imports. The port's `updateAll` takes the balance update as
-  a callback, so the transaction stays in the adapter.
+- `domain` and `application` have no Spring, JPA or web imports. The port's `updateAllBalances` takes the balance update
+  as a callback, so the transaction stays in the adapter.
 - Scalability: GET loads deposits and withdrawals in one join-fetch query (an integration test guards against N+1).
   The update runs in one transaction with batched `UPDATE`s, and the adapter is the place to add chunking later.
 

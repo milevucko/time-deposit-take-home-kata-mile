@@ -35,7 +35,7 @@ class UpdateBalancesUseCaseTest {
         }
 
         @Override
-        public void updateAll(Consumer<List<TimeDeposit>> balanceUpdate) {
+        public void updateAllBalances(Consumer<List<TimeDeposit>> balanceUpdate) {
             balanceUpdate.accept(deposits);
         }
 
