@@ -9,15 +9,15 @@ import org.ikigaidigital.TimeDepositCalculator;
  */
 public class UpdateBalancesUseCase {
 
-    private final TimeDepositRepository timeDeposits;
+    private final TimeDepositRepository timeDepositRepository;
     private final TimeDepositCalculator calculator;
 
-    public UpdateBalancesUseCase(TimeDepositRepository timeDeposits, TimeDepositCalculator calculator) {
-        this.timeDeposits = timeDeposits;
+    public UpdateBalancesUseCase(TimeDepositRepository timeDepositRepository, TimeDepositCalculator calculator) {
+        this.timeDepositRepository = timeDepositRepository;
         this.calculator = calculator;
     }
 
     public void updateAllBalances() {
-        timeDeposits.updateAll(calculator::updateBalance);
+        timeDepositRepository.updateAll(calculator::updateBalance);
     }
 }

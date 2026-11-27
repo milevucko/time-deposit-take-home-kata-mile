@@ -6,13 +6,13 @@ import java.util.List;
 
 public class GetTimeDepositsUseCase {
 
-    private final TimeDepositRepository timeDeposits;
+    private final TimeDepositRepository timeDepositRepository;
 
-    public GetTimeDepositsUseCase(TimeDepositRepository timeDeposits) {
-        this.timeDeposits = timeDeposits;
+    public GetTimeDepositsUseCase(TimeDepositRepository timeDepositRepository) {
+        this.timeDepositRepository = timeDepositRepository;
     }
 
     public List<TimeDepositWithWithdrawals> getAll() {
-        return timeDeposits.findAllWithWithdrawals();
+        return timeDepositRepository.findAllWithWithdrawals();
     }
 }

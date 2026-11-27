@@ -16,22 +16,22 @@ import java.util.List;
 @RestController
 class TimeDepositController implements TimeDepositsApi {
 
-    private final GetTimeDepositsUseCase getTimeDeposits;
-    private final UpdateBalancesUseCase updateBalances;
+    private final GetTimeDepositsUseCase getTimeDepositsUseCase;
+    private final UpdateBalancesUseCase updateBalancesUseCase;
 
-    TimeDepositController(GetTimeDepositsUseCase getTimeDeposits, UpdateBalancesUseCase updateBalances) {
-        this.getTimeDeposits = getTimeDeposits;
-        this.updateBalances = updateBalances;
+    TimeDepositController(GetTimeDepositsUseCase getTimeDepositsUseCase, UpdateBalancesUseCase updateBalancesUseCase) {
+        this.getTimeDepositsUseCase = getTimeDepositsUseCase;
+        this.updateBalancesUseCase = updateBalancesUseCase;
     }
 
     @Override
     public List<TimeDepositDto> getAllTimeDeposits() {
-        return getTimeDeposits.getAll().stream().map(TimeDepositController::toDto).toList();
+        return getTimeDepositsUseCase.getAll().stream().map(TimeDepositController::toDto).toList();
     }
 
     @Override
     public void updateAllBalances() {
-        updateBalances.updateAllBalances();
+        updateBalancesUseCase.updateAllBalances();
     }
 
     private static TimeDepositDto toDto(TimeDepositWithWithdrawals depositWithWithdrawals) {

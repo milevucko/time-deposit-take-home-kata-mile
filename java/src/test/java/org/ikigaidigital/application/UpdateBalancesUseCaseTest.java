@@ -14,7 +14,7 @@ class UpdateBalancesUseCaseTest {
 
     @Test
     void appliesOneMonthOfInterestToEveryStoredDeposit() {
-        InMemoryTimeDeposits repository = new InMemoryTimeDeposits(List.of(
+        InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(
                 new TimeDeposit(1, "basic", 1200.00, 31),
                 new TimeDeposit(2, "premium", 1200.00, 46)));
 
@@ -26,11 +26,11 @@ class UpdateBalancesUseCaseTest {
     }
 
     /** A hand-written fake instead of a mock, so the test checks outcomes rather than calls. */
-    private static final class InMemoryTimeDeposits implements TimeDepositRepository {
+    private static final class InMemoryTimeDepositRepository implements TimeDepositRepository {
 
         private final List<TimeDeposit> deposits;
 
-        private InMemoryTimeDeposits(List<TimeDeposit> deposits) {
+        private InMemoryTimeDepositRepository(List<TimeDeposit> deposits) {
             this.deposits = deposits;
         }
 

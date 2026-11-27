@@ -17,12 +17,12 @@ class UseCaseConfiguration {
     }
 
     @Bean
-    UpdateBalancesUseCase updateBalancesUseCase(TimeDepositRepository timeDeposits, TimeDepositCalculator calculator) {
-        return new UpdateBalancesUseCase(timeDeposits, calculator);
+    UpdateBalancesUseCase updateBalancesUseCase(TimeDepositRepository timeDepositRepository, TimeDepositCalculator calculator) {
+        return new UpdateBalancesUseCase(timeDepositRepository, calculator);
     }
 
     @Bean
-    GetTimeDepositsUseCase getTimeDepositsUseCase(TimeDepositRepository timeDeposits) {
-        return new GetTimeDepositsUseCase(timeDeposits);
+    GetTimeDepositsUseCase getTimeDepositsUseCase(TimeDepositRepository timeDepositRepository) {
+        return new GetTimeDepositsUseCase(timeDepositRepository);
     }
 }
