@@ -38,6 +38,10 @@ class TimeDepositCalculatorTest {
             // Unknown plan types get no interest; matching is case-sensitive
             "gold,     31, 1200.00",
             "Basic,    31, 1200.00",
+            // A missing plan type (empty value = null) is treated as unknown. At 30 days this pins the original
+            // result; after 30 days the original threw a NullPointerException, so 0 interest is an assumption.
+            ",         30, 1200.00",
+            ",         31, 1200.00",
     })
     void appliesOneMonthOfInterestAccordingToPlanAndDays(String planType, int days, double expectedBalance) {
         TimeDeposit deposit = new TimeDeposit(1, planType, 1200.00, days);

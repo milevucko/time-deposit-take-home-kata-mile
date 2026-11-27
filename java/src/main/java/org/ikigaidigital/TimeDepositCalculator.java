@@ -31,9 +31,14 @@ public class TimeDepositCalculator {
         }
     }
 
-    /** Unknown plan types earn no interest. */
+    /**
+     * Unknown plan types earn no interest. A null plan type counts as unknown. Assumption: the original returned 0
+     * for it within 30 days but threw a NullPointerException after that; 0 is kept for both cases. The null check is
+     * needed because an unmodifiable map throws on {@code get(null)}.
+     */
     private double monthlyInterest(TimeDeposit deposit) {
-        InterestStrategy strategy = strategiesByPlanType.get(deposit.getPlanType());
+        String planType = deposit.getPlanType();
+        InterestStrategy strategy = planType == null ? null : strategiesByPlanType.get(planType);
         return strategy == null ? 0 : strategy.monthlyInterest(deposit);
     }
 

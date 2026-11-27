@@ -64,6 +64,9 @@ config                   wires the framework-free use cases into Spring
   floating-point noise (e.g. `1235.6000000000001` → `1235.60`) before storing.
 - `balance` is a `double` in the API, matching the shared `TimeDeposit` class. Withdrawal `amount` is a decimal.
 - `planType` is a free string. Unknown plan types get no interest, as in the original calculator.
+- A null `planType` is treated as unknown, so it gets no interest. Within 30 days that matches the original. After
+  30 days the original threw a `NullPointerException`, and 0 interest is the deliberate replacement. The app can't
+  produce this case, because the column is `NOT NULL`.
 - Withdrawals are returned oldest first (by date, then id).
 - The README's table names (`timeDeposits`, `withdrawals`) are used unquoted, so PostgreSQL folds them to lower case.
 - The balance update is a `POST`, not a `PUT`, because each call adds interest again, so it isn't idempotent.
