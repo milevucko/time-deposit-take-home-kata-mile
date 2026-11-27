@@ -12,8 +12,44 @@ Requires JDK 25 and a running Docker daemon.
 
 This starts PostgreSQL in a Testcontainers container and seeds demo deposits (one per interest rule, see
 `src/test/resources/db/demo/demo-data.sql`). The demo data lives in test resources only, so it never reaches a real
-database. To run against your own PostgreSQL instead, use `./mvnw spring-boot:run` with `SPRING_DATASOURCE_URL`,
-`SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` set. Liquibase creates the tables on startup.
+database. In IntelliJ, run `TestTimeDepositApplication` (under `src/test/java`) for the same setup.
+
+### Against an external PostgreSQL
+
+Point the app at any PostgreSQL instance with the standard Spring datasource variables. For example, to start one
+with Docker:
+
+```bash
+docker run -d --name time-deposit-db -p 5432:5432 \
+  -e POSTGRES_DB=timedeposit -e POSTGRES_USER=timedeposit -e POSTGRES_PASSWORD=timedeposit postgres:17
+```
+
+Then start the app:
+
+```bash
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/timedeposit \
+SPRING_DATASOURCE_USERNAME=timedeposit \
+SPRING_DATASOURCE_PASSWORD=timedeposit \
+./mvnw spring-boot:run
+```
+
+On Windows PowerShell:
+
+```powershell
+docker run -d --name time-deposit-db -p 5432:5432 `
+  -e POSTGRES_DB=timedeposit -e POSTGRES_USER=timedeposit -e POSTGRES_PASSWORD=timedeposit postgres:17
+
+$env:SPRING_DATASOURCE_URL = "jdbc:postgresql://localhost:5432/timedeposit"
+$env:SPRING_DATASOURCE_USERNAME = "timedeposit"
+$env:SPRING_DATASOURCE_PASSWORD = "timedeposit"
+.\mvnw.cmd spring-boot:run
+```
+
+In IntelliJ, run `TimeDepositApplication` (under `src/main/java`) and add the same three variables under
+*Run → Edit Configurations… → Environment variables*.
+
+Liquibase creates the tables on startup. No demo data is loaded here, so `GET` returns an empty list until you insert
+rows yourself.
 
 Run all unit and integration tests with `./mvnw verify`.
 
