@@ -80,8 +80,8 @@ config                   wires the framework-free use cases into Spring
   so a new session picks up the plan instead of re-deciding it.
 - **Workflow:** the agent proposes each step and explains why. I review every line, decide on design questions, and
   approve each commit.
-- **AI-assisted parts:** the characterization tests, the strategy refactoring, the persistence and web adapters,
-  the integration tests and this README were drafted with Claude Code, to move quickly through boilerplate-heavy
-  Spring and Liquibase setup. Design decisions were made by me after reviewing the agent's trade-offs. Examples:
-  keeping the core free of Spring, writing the mapping by hand instead of using MapStruct, using no Lombok, and
-  using POST for the balance update.
+- **AI-assisted parts:** Claude Code drafted the characterization tests, the strategy refactoring, the persistence
+  and web adapters, the integration tests and this README, to move quickly through boilerplate-heavy Spring and
+  Liquibase setup. I set the architectural constraints up front in `CLAUDE.md` (core free of Spring, no Lombok,
+  exactly two endpoints). Where the agent proposed alternatives, it listed the pros and cons and I chose, for
+  example hand-written mapping instead of MapStruct, and POST instead of PUT for the balance update.
