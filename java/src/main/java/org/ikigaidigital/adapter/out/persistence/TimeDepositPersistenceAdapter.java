@@ -1,7 +1,7 @@
 package org.ikigaidigital.adapter.out.persistence;
 
 import org.ikigaidigital.TimeDeposit;
-import org.ikigaidigital.application.TimeDepositRepository;
+import org.ikigaidigital.application.port.out.TimeDepositRepository;
 import org.ikigaidigital.domain.TimeDepositWithWithdrawals;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;

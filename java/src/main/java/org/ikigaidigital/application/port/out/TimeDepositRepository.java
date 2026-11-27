@@ -1,4 +1,4 @@
-package org.ikigaidigital.application;
+package org.ikigaidigital.application.port.out;
 
 import org.ikigaidigital.TimeDeposit;
 import org.ikigaidigital.domain.TimeDepositWithWithdrawals;

@@ -2,6 +2,7 @@ package org.ikigaidigital.application;
 
 import org.ikigaidigital.TimeDeposit;
 import org.ikigaidigital.TimeDepositCalculator;
+import org.ikigaidigital.application.port.out.TimeDepositRepository;
 import org.ikigaidigital.domain.TimeDepositWithWithdrawals;
 import org.junit.jupiter.api.Test;
 

@@ -1,6 +1,7 @@
 package org.ikigaidigital.application;
 
 import org.ikigaidigital.TimeDepositCalculator;
+import org.ikigaidigital.application.port.out.TimeDepositRepository;
 
 /**
  * Adds one month of interest to every stored deposit.

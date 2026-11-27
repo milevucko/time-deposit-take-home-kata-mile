@@ -2,7 +2,7 @@ package org.ikigaidigital.config;
 
 import org.ikigaidigital.TimeDepositCalculator;
 import org.ikigaidigital.application.GetTimeDepositsUseCase;
-import org.ikigaidigital.application.TimeDepositRepository;
+import org.ikigaidigital.application.port.out.TimeDepositRepository;
 import org.ikigaidigital.application.UpdateBalancesUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

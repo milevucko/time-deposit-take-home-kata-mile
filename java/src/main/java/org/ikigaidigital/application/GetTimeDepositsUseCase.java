@@ -1,5 +1,6 @@
 package org.ikigaidigital.application;
 
+import org.ikigaidigital.application.port.out.TimeDepositRepository;
 import org.ikigaidigital.domain.TimeDepositWithWithdrawals;
 
 import java.util.List;

@@ -77,7 +77,8 @@ curl -X POST http://localhost:8080/time-deposits/balance-updates
 
 ```
 adapter.in.web           TimeDepositController implements the generated TimeDepositsApi, maps domain → DTOs
-application              GetTimeDepositsUseCase, UpdateBalancesUseCase, TimeDepositRepository (outbound port)
+application              GetTimeDepositsUseCase, UpdateBalancesUseCase (the use cases)
+application.port.out     TimeDepositRepository, the outbound port the use cases depend on
 domain                   InterestStrategy per plan type (basic, student, premium), Withdrawal
 adapter.out.persistence  JPA entities + TimeDepositPersistenceAdapter implementing the port
 config                   wires the framework-free use cases into Spring
